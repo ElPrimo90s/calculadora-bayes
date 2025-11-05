@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Generalizada de Bayes</title>
+  <link rel="stylesheet" href="Bayescss.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🧮 Teorema de Bayes Generalizado</h1>
+
+    <div class="selector">
+      <label>Tipo de cálculo:</label>
+      <select id="tipoFormula">
+        <option value="normal">Fórmula Normal</option>
+        <option value="generalizada">Fórmula Generalizada</option>
+      </select>
+    </div>
+
+    <!-- Fórmula normal -->
+    <div id="normalFormula" class="formula">
+      <h2>Fórmula Normal</h2>
+      <label>P(A):</label>
+      <input type="number" id="pA" step="0.01" min="0" max="1">
+      <label>P(B):</label>
+      <input type="number" id="pB" step="0.01" min="0" max="1">
+      <label>P(B|A):</label>
+      <input type="number" id="pBgA" step="0.01" min="0" max="1">
+      <button id="calcularNormal">Calcular</button>
+    </div>
+
+    <!-- Fórmula generalizada -->
+    <div id="generalFormula" class="formula hidden">
+      <h2>Fórmula Generalizada</h2>
+      <p>Agrega los valores de P(Aᵢ) y P(B|Aᵢ):</p>
+      <div id="eventosContainer"></div>
+      <div class="botones">
+        <button id="agregarEvento">➕ Agregar Evento</button>
+        <button id="eliminarEvento">🗑️ Eliminar Último</button>
+        <button id="calcularGeneral">📊 Calcular</button>
+      </div>
+    </div>
+
+    <div class="selector">
+      <label>Tipo de gráfica:</label>
+      <select id="tipoGrafica">
+        <option value="bar">Barras</option>
+        <option value="pie">Pastel</option>
+        <option value="line">Líneas</option>
+      </select>
+    </div>
+
+    <h3>Resultado:</h3>
+    <pre id="resultado"></pre>
+    <canvas id="grafica"></canvas>
+  </div>
+
+  <script src="BayesJS.js"></script>
+</body>
+</html>
